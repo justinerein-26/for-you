@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Waving Tulips Bouquet</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 200px;
+            background-color: #0f2d22; /* Deep Forest Green Inside */
+            cursor: pointer;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9);
+            perspective: 1500px;
+            transition: transform 0.2s ease;
+        }
+
+        .envelope-wrapper:active {
+            transform: scale(0.97);
+        }
+
+        .bouquet {
+            position: absolute;
+            bottom: 10px; 
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            transform-origin: bottom center;
+            transition: transform 1.1s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s;
+            z-index: 3;
+            opacity: 0;
+            width: 300px;
+            height: 320px;
+            pointer-events: none; 
+        }
+
+        .tulip {
+            position: absolute;
+            bottom: 30px; 
+            width: 32px;
+            height: 230px;
+            transform-origin: bottom center;
+            animation: waveSway 4s ease-in-out infinite alternate;
+        }
+
+        .stem {
+            width: 3.5px;
+            height: 100%;
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            z-index: 2;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 14px;
+            height: 60px;
+            background: linear-gradient(to top, #1b5e20, #388e3c);
+            bottom: 70px;
+            opacity: 0.95;
+            z-index: 4;
+            transform-origin: bottom center;
+        }
+        .leaf.left-side { left: -8px; border-radius: 0 100% 0 100%; transform: rotate(-15deg); }
+        .leaf.right-side { right: -8px; border-radius: 100% 0 100% 0; transform: rotate(15deg); }
+
+        .tulip-head {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 34px;
+            height: 46px;
+            z-index: 5;
+        }
+
+        .t-petal {
+            position: absolute;
+            bottom: 0;
+            border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+        }
+        .t-petal.back { width: 24px; height: 42px; left: 5px; opacity: 0.85; filter: brightness(0.75); }
+        .t-petal.front-l { width: 24px; height: 44px; left: 0; border-radius: 50% 35% 50% 40% / 65% 65% 35% 35%; z-index: 3; }
+        .t-petal.front-r { width: 24px; height: 44px; right: 0; border-radius: 35% 50% 40% 50% / 65% 65% 35% 35%; z-index: 4; }
+
+
+        .coral-orange .t-petal.back { background: #cf4018; }
+        .coral-orange .t-petal.front-l { background: linear-gradient(to top, #f25d31, #ff8c69); }
+        .coral-orange .t-petal.front-r { background: linear-gradient(to top, #e04b1f, #ff7a53); }
+
+        .pink-orange .t-petal.back { background: #be2649; }
+        .pink-orange .t-petal.front-l { background: linear-gradient(to top, #e6456a, #ff7b99); }
+        .pink-orange .t-petal.front-r { background: linear-gradient(to top, #cc3156, #ff6384); }
+
+
+        .t1 { left: 60px;  height: 235px; animation-delay: 0.0s; --base-rot: -16deg; }
+        .t2 { left: 95px;  height: 250px; animation-delay: 0.3s; --base-rot: -7deg; }
+        .t3 { left: 145px; height: 250px; animation-delay: 0.6s; --base-rot: 7deg; }
+        .t4 { left: 180px; height: 235px; animation-delay: 0.9s; --base-rot: 16deg; }
+
+
+        .t5 { left: 45px;  height: 210px; animation-delay: 0.2s; --base-rot: -22deg; z-index: 3; }
+        .t6 { left: 80px;  height: 225px; animation-delay: 0.5s; --base-rot: -9deg;  z-index: 4; }
+        .t7 { left: 120px; height: 230px; animation-delay: 0.8s; --base-rot: 0deg;   z-index: 4; }
+        .t8 { left: 160px; height: 225px; animation-delay: 0.4s; --base-rot: 9deg;   z-index: 4; }
+        .t9 { left: 195px; height: 210px; animation-delay: 0.7s; --base-rot: 22deg;  z-index: 3; }
+
+
+        .t10 { left: 120px; height: 190px; animation-delay: 1.1s; --base-rot: -1deg; z-index: 10; }
+
+        @keyframes waveSway {
+            0% { transform: rotate(calc(var(--base-rot) - 2deg)); }
+            100% { transform: rotate(calc(var(--base-rot) + 2deg)); }
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            width: 90%;
+            height: 180px;
+            background-color: #fcfaf2;
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.3);
+            z-index: 2; /* Nakatago sa likod ng bouquet at outer flaps */
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            transform: translateY(0) scale(0.95);
+            opacity: 0;
+            color: #2b3a33;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .letter-text {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .close-letter-btn {
+            align-self: center;
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 0.75rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .envelope-wrapper.letter-open .letter {
+            opacity: 1;
+            transform: translateY(-210px) scale(1);
+            z-index: 15; /* Lumalabas sa pinaka-ibabaw */
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .envelope-front::before, .envelope-front::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-bottom: 100px solid;
+            border-top: 100px solid transparent;
+        }
+
+        .envelope-front::before { left: 0; border-left: 160px solid #164735; border-right: 160px solid transparent; }
+        .envelope-front::after { right: 0; border-right: 160px solid #123d2d; border-left: 160px solid transparent; }
+        
+        .bottom-flap {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 100px solid #0d2e22;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 105px solid #1f5f47;
+            transform-origin: top center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.6s;
+            z-index: 7;
+        }
+
+
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .bouquet {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-75px) scale(1);
+        }
+
+        .down-arrow {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 10;
+            width: 32px;
+            height: 32px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+
+        .envelope-wrapper.open:not(.letter-open) .down-arrow {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+            animation: bounce 2s infinite;
+        }
+
+        .down-arrow svg {
+            width: 16px;
+            height: 16px;
+            fill: #0f2d22;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-6px); }
+            60% { transform: translateX(-50%) translateY(-3px); }
+        }
+
+        .instruction {
+            margin-top: 30px;
+            color: #8fa89b;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            pointer-events: none;
+            opacity: 0.8;
+            animation: pulse 2.5s infinite;
+            text-align: center;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="envelope">
+        <div class="flap"></div>
+        
+        <div class="letter" id="secretLetter">
+            <div class="letter-text">
+                <p>Alam kong random,</p>
+                <br>
+                <p>My bes, boi, and love? haha char. Hindi man special na araw, gusto ko lang ibigay ito. Papansin yarn? hahaha. I'm proud of you.</p>
+            </div>
+            <button class="close-letter-btn" id="closeLetterBtn">Close</button>
+        </div>
+
+        <div class="bouquet">
+            
+            <div class="tulip t1 pink-orange"><div class="stem"></div><div class="leaf left-side"></div><div class="tulip-head"><div class="t-petal back"></div><div class="t-petal front-l"></div><div class="t-petal front-r"></div></div></div>
+            <div class="tulip t2 coral-orange"><div class="stem"></div><div class="leaf left-side"></div><div class="tulip-head"><div class="t-petal back"></div><div class="t-petal front-l"></div><div class="t-petal front-r"></div></div></div>
+            <div class="tulip t3 coral-orange"><div class="stem"></div><div class="leaf right-side"></div><div class="tulip-head"><div class="t-petal back"></div><div class="t-petal front-l"></div><div class="t-petal front-r"></div></div></div>
+            <div class="tulip t4 pink-orange"><div class="stem"></div><div class="leaf right-side"></div><div class="tulip-head"><div class="t-petal back"></div><div class="t-petal front-l"></div><div class="t-petal front-r"></div></div></div>
+
+            <div class="tulip t5 coral-orange"><div class="stem"></div><div class="leaf left-side"></div><div class="tulip-head"><div class="t-petal back"></div><div class="t-petal front-l"></div><div class="t-petal front-r"></div></div></div>
+            <div class="tulip t6 pink-orange"><div class="stem"></div><div class="leaf left-side"></div><div class="tulip-head"><div class="t-petal back"></div><div class="t-petal front-l"></div><div class="t-petal front-r"></div></div></div>
+            <div class="tulip t7 coral-orange"><div class="stem"></div><div class="leaf left-side"></div><div class="tulip-head"><div class="t-petal back"></div><div class="t-petal front-l"></div><div class="t-petal front-r"></div></div></div>
+            <div class="tulip t8 coral-orange"><div class="stem"></div><div class="leaf right-side"></div><div class="tulip-head"><div class="t-petal back"></div><div class="t-petal front-l"></div><div class="t-petal front-r"></div></div></div>
+            <div class="tulip t9 pink-orange"><div class="stem"></div><div class="leaf right-side"></div><div class="tulip-head"><div class="t-petal back"></div><div class="t-petal front-l"></div><div class="t-petal front-r"></div></div></div>
+
+            <div class="tulip t10 coral-orange"><div class="stem"></div><div class="leaf left-side"></div><div class="tulip-head"><div class="t-petal back"></div><div class="t-petal front-l"></div><div class="t-petal front-r"></div></div></div>
+        </div>
+
+        <!-- Down Arrow Button -->
+        <div class="down-arrow" id="arrowBtn">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+            </svg>
+        </div>
+
+        <div class="envelope-front"></div>
+        <div class="bottom-flap"></div>
+    </div>
+
+    <div class="instruction">To my favorite person</div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const instruction = document.querySelector('.instruction');
+        const arrowBtn = document.getElementById('arrowBtn');
+        const closeLetterBtn = document.getElementById('closeLetterBtn');
+
+
+        envelope.addEventListener('click', (e) => {
+            if (e.target.closest('#arrowBtn') || e.target.closest('#secretLetter')) return;
+
+            envelope.classList.toggle('open');
+            
+
+            if (!envelope.classList.contains('open')) {
+                envelope.classList.remove('letter-open');
+                instruction.textContent = "Smile always. I appreciate you :))";
+            } else {
+                instruction.textContent = "Tulips for you";
+            }
+        });
+
+        arrowBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            envelope.classList.add('letter-open');
+            instruction.textContent = "A message for you ❤️";
+        });
+
+        closeLetterBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            envelope.classList.remove('letter-open');
+            instruction.textContent = "Tulips for you";
+        });
+    </script>
+</body>
+</html>
